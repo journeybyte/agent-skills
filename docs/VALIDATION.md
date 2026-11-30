@@ -9,7 +9,7 @@
 | 1 | frontmatter 完整 | 每个 `skills/<name>/SKILL.md` 有 YAML frontmatter，含 `description`，`name` 与目录名一致 |
 | 2 | 引用存在 | `skills/` 内文档提到的 `references/*.md`，以及 `behavior` / `examples` / `feedback` / `products` / `profiles` / `quickref` 等文件名，必须在 `references/` 下存在 |
 | 3 | 代码围栏成对 | 单个 Markdown 中 ``` 出现的次数为偶数 |
-| 4 | 表格列数一致 | 同一张表内以 `\|` 分隔的列数相同（转义 `\|` 不计） |
+| 4 | 表格列数一致 | 同一张表内以 `\|` 分隔的列数相同（转义 `\|` 不计；代码围栏内的示例表格不参与） |
 | 5 | 状态前缀齐全 | `references/feedback.md` 必须定义 `[未动]` `[修订]` `[新增]` `[已删除]` `[重写]` `[降级]` |
 | 6 | 交付摘要项数 | `references/examples.md` 中每个交付摘要块：含「模式与档位」时编号须为 1–6，否则只允许 2、6 |
 | 7 | README 登记完整 | `README.md` 必须提到 `skills/` 下所有 `references/` 文件、`scripts/` 下所有文件，并说明 `check-skills.mjs` 用法 |
@@ -45,6 +45,7 @@ node scripts/check-skills.mjs
 | 样例 | 档位 | 期望产出 |
 |---|---|---|
 | `fixtures/l1-vue-app/` | L1 | `AGENTS.md`、`docs/PROJECT.md`、`docs/COMPONENT.md`、`docs/API_CONVENTIONS.md` |
+| `fixtures/l1-monorepo/` | L1 + monorepo | 根 `AGENTS.md`、根 `docs/PROJECT.md`、各包 `docs/PROJECT.md` 与 `docs/COMPONENT.md` |
 | `fixtures/l3-lib/` | L3 | 基线 + `README.md`、`SECURITY.md`、`CHANGELOG.md`、`docs/API_REFERENCE.md` |
 
 对 fixture 执行技能后，实际产出必须落在固定命名白名单内，且不得出现 `EXPECTED.md` 列出的「不应生成」文件。

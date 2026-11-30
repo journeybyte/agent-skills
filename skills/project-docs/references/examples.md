@@ -49,7 +49,7 @@
 - docs/PROJECT.md `[未动]`：只列路径，不重复输出
 - docs/API_CONVENTIONS.md、docs/ARCHITECTURE.md `[未动]`：只列路径，不重复输出
 
-**交付摘要（按 SKILL.md"反馈格式"6 项模板）：**
+**交付摘要（按 `feedback.md` 6 项模板）：**
 ```
 1. 模式与档位：更新；L1；触发依据：无团队/对外信号；未生成升级项：无
 2. 文件状态：
@@ -110,11 +110,11 @@
 1. 模式与档位：初始化；L1；触发依据：无团队/对外信号；未生成升级项：CONTRIBUTING、SECURITY、CHANGELOG
 2. 文件状态：
    - AGENTS.md [新增] — 主索引
-   - docs/PROJECT.md [新增] — 项目概览
-   - docs/COMPONENT.md [新增] — 组件规范
    - docs/API_CONVENTIONS.md [新增] — 请求与错误约定
-   - README.md [新增] — 用户要求
    - docs/API_REFERENCE.md [新增] — 用户要求
+   - docs/COMPONENT.md [新增] — 组件规范
+   - docs/PROJECT.md [新增] — 项目概览
+   - README.md [新增] — 用户要求
 3. 变更依据：无
 4. 重写说明：无
 5. 降级与后续：无
@@ -143,10 +143,10 @@
 2. 文件状态：
    - AGENTS.md [新增] — 主索引
    - CONTRIBUTING.md [新增] — 贡献流程
-   - README.md [新增] — 安装/用法/兼容矩阵
-   - docs/PROJECT.md [新增] — 项目概览
    - docs/API_CONVENTIONS.md [新增] — 请求与错误约定
    - docs/API_REFERENCE.md [新增] — 公开 API 深度
+   - docs/PROJECT.md [新增] — 项目概览
+   - README.md [新增] — 安装/用法/兼容矩阵
    - CHANGELOG.md [修订] — 补齐现有变更记录格式
    - SECURITY.md [修订] — 补齐支持的版本与报告渠道
 3. 变更依据：无

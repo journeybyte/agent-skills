@@ -1,0 +1,13 @@
+{
+  "name": "@l1/app",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "vite",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@l1/shared": "workspace:*",
+    "vue": "^3.4.0"
+  }
+}

@@ -21,15 +21,30 @@
 - 状态前缀与交付摘要项数只在 `references/feedback.md` 定义，输出要求与 Step 6 改为引用。
 - 合并权限与工具能力章节，新增执行预算：忽略依赖与产物目录、单文件 500KB 上限、单命令 10s 超时。
 - `references/profiles.md` 补充国内托管平台（Gitee / Coding / AtomGit）与国内镜像源信号。
+- 收敛重复规则：档位判定统一由 `references/profiles.md` 定义；扩展产物触发、monorepo 拆分、场景导航构建各保留单一出处，SKILL.md 只写引用。
+- Step 0 由段落判定树改为「条件 → 模式」决策表；Instructions 前置为执行主干；`SKILL.md` 由 240 行精简到 200 行。
+- 删除「输出要求」中的自我声明式冗余，篇幅约束合并为一张表；执行预算补全流程累计 60s 上限。
+- 删除独立「反馈格式」与「Notes」分节，反馈引用并入 Instructions 与执行权限，示例与速查合并为一节。
+- 新增「文档处理原则」小节，收纳保真义务、与实际不符时重写、用户说明冲突；异常表收敛为 8 条真实失败场景，E3 扫描降级补第 5 项反馈。
+- 移除 Prompt Template 的代码围栏：Step 0–6 转为普通章节可按键导航，模板内表格纳入自检列数校验。
+- 异常表补充多命中时的取舍规则（取限制更严项）；问题清单增加 E1–E5 类别列，统一异常标识。
+- `fixtures/EXPECTED.md` 补充更新、单产物、重写三类场景断言。
+- 新增 `fixtures/l1-monorepo` 样例：pnpm workspace 两包，覆盖按包边界就近存放与根导航收录的断言。
 
 ### 新增（工具链）
 
 - 新增 `scripts/check-skills.mjs`：校验 frontmatter、references 引用、代码围栏、表格列数、状态前缀、交付摘要项数、README 登记与行为准则引用。
-- 新增 `fixtures/` 典型案例（L1 Vue 应用、L3 开源库）与期望产出清单。
+- 新增 `fixtures/` 典型案例（L1 Vue 应用、L1 monorepo、L3 开源库）与期望产出清单。
+
+### 修复
+
+- `fixtures/l1-monorepo` 的 shared 包补充包内组件复用（`IconButton.vue` 引用 `Button.vue`），使 `COMPONENT.md` 判定依据可稳定命中。
+- `docs/PROJECT.md` 补登记 `fixtures/l1-monorepo/`；`README.md` 中行为准则来源改为 `references/behavior.md` 逐字嵌入。
+- `references/examples.md` 的 Example 6、8 文件状态按相对路径排序，与 `feedback.md` 的分组排序约定一致。
 
 ### 验证
 
-- `node scripts/check-skills.mjs` 通过，覆盖 14 个 Markdown 与脚本文件。
+- `node scripts/check-skills.mjs` 通过，覆盖 18 个 Markdown 与脚本文件。
 
 ## [2026-11-26] - e2ae0cb
 

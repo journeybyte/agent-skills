@@ -23,6 +23,7 @@
 | `skills/work-daily-report/SKILL.md` | 工作日报技能：按日期区间从 git 提交生成本人日报，单文件定义 |
 | `scripts/check-skills.mjs` | 仓库自检脚本：校验 frontmatter、引用、表格、反馈格式等 |
 | `fixtures/EXPECTED.md` | 典型案例的期望产出清单 |
+| `fixtures/l1-monorepo/` | L1 + monorepo 示例仓库（pnpm workspace 两包，各含包内组件文档） |
 | `fixtures/l1-vue-app/` | L1 精简档示例仓库（Vue 应用，含组件目录与请求封装） |
 | `fixtures/l3-lib/` | L3 对外示例仓库（带 exports/types、SECURITY、发布流水线） |
 | `README.md` | 项目说明、安装方式、技能规范与本地开发流程 |
@@ -42,7 +43,7 @@
 
 ## 架构模式
 
-技能文档采用“概要层 + 详规层 + 按需引用层”的三段式：frontmatter 负责触发，`SKILL.md` 正文只保留导航与执行概要，细则下沉到 `references/`。所有文件之间的一致性由 `scripts/check-skills.mjs` 兜底。分层细节与引用规则见 [ARCHITECTURE.md](ARCHITECTURE.md)。
+技能文档分四层：frontmatter `description` 负责触发，`SKILL.md` 的 Description / Instructions 承载概览，Prompt Template 承载完整流程，细则下沉到 `references/` 按需读取。所有文件之间的一致性由 `scripts/check-skills.mjs` 兜底。分层细节与引用规则见 [ARCHITECTURE.md](ARCHITECTURE.md)。
 
 ## 技能清单
 

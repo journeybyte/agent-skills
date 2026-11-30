@@ -22,6 +22,7 @@ agent-skills/
 │   └── check-skills.mjs            # 校验技能文档结构与引用一致性
 ├── fixtures/                        # 典型案例样例
 │   ├── EXPECTED.md                 # 各样例的期望产出清单
+│   ├── l1-monorepo/                # L1 + monorepo 示例仓库
 │   ├── l1-vue-app/                 # L1 精简示例仓库
 │   └── l3-lib/                     # L3 对外示例仓库
 ├── LICENSE                          # MIT许可证
@@ -44,7 +45,7 @@ agent-skills/
 - 创建 docs/ 目录下的配套子文档
 - 按仓库画像选择 L1/L2/L3 文档档位：精简、团队、对外，默认最低档
 - 支持编写 README 与 API 参考文档：可单独生成，也可随项目文档任务一并产出
-- 行为准则硬编码生成，确保任何项目获得一致的 AGENTS.md
+- 行为准则固定原文（`references/behavior.md`）逐字嵌入，确保各项目 AGENTS.md 一致
 
 ### work-daily-report
 

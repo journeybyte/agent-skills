@@ -9,7 +9,7 @@
 | 层 | 位置 | 职责 | 加载时机 |
 |---|---|---|---|
 | 触发层 | frontmatter `description` | 描述用途与触发场景，决定技能是否被激活 | 常驻 |
-| 概览层 | `SKILL.md` 的 Description / Instructions | 范围边界、权限、执行步骤概要、异常处理与反馈引用 | 激活时 |
+| 概览层 | `SKILL.md` 的 Description / Instructions | 范围边界、权限、执行步骤概要、文档处理原则、异常处理与反馈引用 | 激活时 |
 | 详规层 | `SKILL.md` 的 Prompt Template | 完整流程（Step 0–6）、判定规则、文档骨架 | 激活时 |
 | 引用层 | `references/*.md` | 行为准则原文、示例、反馈格式、产物规则、档位、速查 | 按需读取 |
 
