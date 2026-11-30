@@ -1,6 +1,16 @@
 # Changelog
 
-本文件记录 `project-docs` 技能的版本变更，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
+本文件记录 `skills/` 下各技能的版本变更，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
+
+## [2026-11-30]
+
+### 新增
+
+- 新增 `work-daily-report` 技能：按日期区间从 git 提交历史生成本人工作日报，只统计本人提交、每日一句话、只讲进度不讲技术细节。
+- 支持单仓库与 monorepo 多子仓库：根目录非仓库时自动扫描一级子目录；仓库间作者配置不一致时叠加 `--author` 过滤。
+- 当日无提交时依据后续最近一次提交写成"在推进 …"，不输出"无提交"说明。
+- 输出规范固化禁用项：文件名、类/函数名、接口路径、字段名、阈值参数、版本号、commit 原文等一律不写入。
+- README 同步新增技能结构与说明。
 
 ## [2026-11-26] - e2ae0cb
 

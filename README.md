@@ -7,12 +7,14 @@ AI Agent 技能集合，为智能助手提供可扩展的专业能力。
 ```
 agent-skills/
 ├── skills/                          # 技能目录
-│   └── project-docs/               # 项目文档维护技能
-│       ├── SKILL.md                # 技能定义文件
-│       └── references/
-│           ├── examples.md         # 输出示例（按需加载）
-│           ├── feedback.md         # 反馈格式（按需加载）
-│           └── profiles.md         # 仓库画像与文档档位（按需加载）
+│   ├── project-docs/                # 项目文档维护技能
+│   │   ├── SKILL.md                # 技能定义文件
+│   │   └── references/
+│   │       ├── examples.md         # 输出示例（按需加载）
+│   │       ├── feedback.md         # 反馈格式（按需加载）
+│   │       └── profiles.md         # 仓库画像与文档档位（按需加载）
+│   └── work-daily-report/           # 工作日报生成技能
+│       └── SKILL.md                # 技能定义文件
 ├── LICENSE                          # MIT许可证
 ├── CHANGELOG.md                     # 技能更新说明
 └── README.md                        # 项目说明文档
@@ -35,7 +37,46 @@ agent-skills/
 - 支持编写 README 与 API 参考文档：可单独生成，也可随项目文档任务一并产出
 - 行为准则硬编码生成，确保任何项目获得一致的 AGENTS.md
 
+### work-daily-report
+
+**工作日报生成技能**
+
+按日期区间从 git 提交历史生成用户本人的每日进度总结：只统计本人提交、每日一句话、只讲进度不讲技术细节。适用于任意技术栈、单仓库或 monorepo 多子仓库。
+
+**功能特点：**
+
+- 自动识别仓库形态：根目录单仓库，或扫描子目录识别多个独立仓库
+- 按 `git config` 的作者标识过滤，只统计本人提交
+- 按自然日归并，跨仓库、跨主题的提交合并成一句
+- 当日无提交时依据后续提交写成"在推进 …"，不输出"无提交"旁白
+- 输出每日进度表与区间主线，过滤文件名、接口、参数等技术细节
+
 ## 🚀 使用方法
+
+### 安装技能
+
+通过 [skills.sh](https://skills.sh/) 提供的 Skills CLI 安装：
+
+```bash
+# 安装全部技能
+npx skills add journeybyte/agent-skills
+
+# 只安装指定技能
+npx skills add journeybyte/agent-skills@project-docs
+npx skills add journeybyte/agent-skills@work-daily-report
+```
+
+可选参数：
+
+- `-g`：安装到用户级目录（全局可用）
+- `-y`：跳过安装确认提示
+
+如需更新已安装技能：
+
+```bash
+npx skills check    # 检查更新
+npx skills update   # 更新全部已安装技能
+```
 
 ### 在 Trae IDE 中使用
 
