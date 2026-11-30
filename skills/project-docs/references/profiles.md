@@ -18,17 +18,17 @@
 | 档位 | 触发信号 | 文档清单 |
 |---|---|---|
 | L1 精简（默认） | 无团队/对外信号 | AGENTS.md + docs/PROJECT.md + 按 SKILL.md Step 3 固定映射表命中生成的领域文档 |
-| L2 团队 | 以下至少两项：CONTRIBUTING、CODEOWNERS、PR 模板、CI 工作流 | L1 + CONTRIBUTING.md；AGENTS 补代码风格、测试方式、安全边界；领域文档补示例与检查清单 |
+| L2 团队 | 以下至少两项：CONTRIBUTING、CODEOWNERS、PR 模板、CI 工作流 | L1 + CONTRIBUTING.md；领域文档补示例与检查清单（AGENTS.md 增补项见 SKILL.md Step 5） |
 | L3 对外 | 用户明确开源/公开 API，或同时存在 SECURITY.md、CHANGELOG.md、发布配置（release workflow、npm publishConfig、发布脚本等） | L2 + README.md + SECURITY.md + CHANGELOG.md + docs/API_REFERENCE.md（有 API 时） |
 
-- 升级只补缺失项，不重写已有文档；用户可指定或降级档位。
+- 升级只补缺失项，不重写已有文档；用户可指定或下调档位。
 - 交付时按 SKILL.md"反馈格式"的第 1 项列出档位、触发信号、未生成的升级项。
 
 ## 3. 档位文档要点
 
 - CONTRIBUTING.md：环境准备、分支与提交规范、评审与测试要求、发布流程（有定义时）。
 - SECURITY.md：支持的版本、漏洞报告渠道、响应时限；不写无来源的承诺。
-- CHANGELOG.md：Keep a Changelog 结构，按版本倒序；未发布变更放 Unreleased。
+- CHANGELOG.md：默认按 Keep a Changelog 结构、版本倒序，未发布变更放 Unreleased；项目已有自定格式时沿用现有格式，只补缺失信息，不强行改格式。
 - README.md / API_REFERENCE.md：内容规则见 SKILL.md"扩展产物（可选）"。
 
 ## 4. README 类型差异

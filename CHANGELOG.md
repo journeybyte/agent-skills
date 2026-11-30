@@ -48,7 +48,7 @@
 
 ### 验证
 
-- frontmatter `name` 与目录一致；`references/` 下 3 个文件均存在。
+- frontmatter `name` 与目录一致；`references/` 下 4 个文件（examples / feedback / profiles / quickref）均存在。
 - 代码围栏成对；0 lint 错误。
 - 5 个交付摘要块校验通过（4 个完整 6 项，1 个单产物 2/6 项）。
 - 尚未在真实仓库执行 L1/L2/L3/monorepo 全流程测试。
