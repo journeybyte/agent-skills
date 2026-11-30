@@ -1,6 +1,6 @@
 # 输出示例
 
-用于校准文档结构与产物粒度，按需读取，不随主流程常驻上下文。Step 编号见 `SKILL.md` 的 Prompt Template。Example 1–3 只展示产物结构，省略交付摘要；摘要完整格式见 Example 4、6、8–11。
+用于校准文档结构与产物粒度，按需读取，不随主流程常驻上下文。Step 编号见 `SKILL.md` 的 Prompt Template。Example 1–3 只展示产物结构，省略交付摘要；Example 5 给出单产物 2/6 项摘要；完整 6 项摘要见 Example 4、6、8–11。
 
 ## Example 1: Vue 前端项目
 

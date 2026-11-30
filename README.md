@@ -10,12 +10,20 @@ agent-skills/
 │   ├── project-docs/                # 项目文档维护技能
 │   │   ├── SKILL.md                # 技能定义文件
 │   │   └── references/
+│   │       ├── behavior.md         # 行为准则原文（原样嵌入 AGENTS.md）
 │   │       ├── examples.md         # 输出示例（按需加载）
 │   │       ├── feedback.md         # 反馈格式（按需加载）
+│   │       ├── products.md         # 扩展产物内容规则（按需加载）
 │   │       ├── profiles.md         # 仓库画像与文档档位（按需加载）
 │   │       └── quickref.md         # 触发说法与高频问题速查（按需加载）
 │   └── work-daily-report/           # 工作日报生成技能
 │       └── SKILL.md                # 技能定义文件
+├── scripts/                         # 仓库自检脚本
+│   └── check-skills.mjs            # 校验技能文档结构与引用一致性
+├── fixtures/                        # 典型案例样例
+│   ├── EXPECTED.md                 # 各样例的期望产出清单
+│   ├── l1-vue-app/                 # L1 精简示例仓库
+│   └── l3-lib/                     # L3 对外示例仓库
 ├── LICENSE                          # MIT许可证
 ├── CHANGELOG.md                     # 技能更新说明
 └── README.md                        # 项目说明文档
@@ -95,8 +103,9 @@ npx skills update   # 更新全部已安装技能
 
 1. 编辑对应技能目录下的 `SKILL.md` 文件
 2. 确保遵循技能规范（见下文）
-3. 测试技能功能
-4. 提交更改
+3. 运行 `node scripts/check-skills.mjs` 校验结构与引用一致性
+4. 按 `fixtures/EXPECTED.md` 对照典型案例的产出
+5. 提交更改
 
 ## 📖 技能规范
 

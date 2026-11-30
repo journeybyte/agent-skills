@@ -13,6 +13,8 @@
 
 无配置文件时按目录与入口判断；仍无法确认时向用户提问，不猜。
 
+国内平台补充信号：托管在 Gitee / Coding / AtomGit，或使用 Gitee Go、Coding 流水线、`registry.npmmirror.com` / `maven.aliyun.com` / `goproxy.cn` 等镜像；文档入口可收录项目里已存在的飞书、语雀、内网 wiki 链接，不编造、不写死。
+
 ## 2. 文档档位
 
 | 档位 | 触发信号 | 文档清单 |
@@ -29,14 +31,14 @@
 - CONTRIBUTING.md：环境准备、分支与提交规范、评审与测试要求、发布流程（有定义时）。
 - SECURITY.md：支持的版本、漏洞报告渠道、响应时限；不写无来源的承诺。
 - CHANGELOG.md：默认按 Keep a Changelog 结构、版本倒序，未发布变更放 Unreleased；项目已有自定格式时沿用现有格式，只补缺失信息，不强行改格式。
-- README.md / API_REFERENCE.md：内容规则见 SKILL.md"扩展产物（可选）"。
+- README.md / API_REFERENCE.md：内容规则见 `products.md`。
 
 ## 4. README 类型差异
 
 - 库：安装、最小用法示例、导出面、兼容矩阵、版本策略。
 - 应用：部署方式、环境变量、访问入口、界面截图（有界面时）。
 - CLI：安装、命令清单、参数与示例、退出码（有定义时）。
-共用骨架见 SKILL.md"扩展产物（可选）"。
+共用骨架见 `products.md`。
 
 ## 5. 公开 API 的额外要求
 

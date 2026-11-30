@@ -12,6 +12,25 @@
 - 输出规范固化禁用项：文件名、类/函数名、接口路径、字段名、阈值参数、版本号、commit 原文等一律不写入。
 - README 同步新增技能结构与说明。
 
+### 变更（project-docs）
+
+- 行为准则原文下沉到 `references/behavior.md`，SKILL.md 只保留引用与逐字嵌入要求。
+- 新增 `references/products.md`：README、API 参考等扩展产物的内容规则从 SKILL.md 下沉。
+- 删除 Description 中重复的三种模式定义，模式判定只保留 Prompt Template Step 0。
+- 合并「边界情况」与「常见问题与处理」为「异常与边界处理」表，新增 E1–E5 错误分类，E5 类问题合并为一次性提问。
+- 状态前缀与交付摘要项数只在 `references/feedback.md` 定义，输出要求与 Step 6 改为引用。
+- 合并权限与工具能力章节，新增执行预算：忽略依赖与产物目录、单文件 500KB 上限、单命令 10s 超时。
+- `references/profiles.md` 补充国内托管平台（Gitee / Coding / AtomGit）与国内镜像源信号。
+
+### 新增（工具链）
+
+- 新增 `scripts/check-skills.mjs`：校验 frontmatter、references 引用、代码围栏、表格列数、状态前缀、交付摘要项数、README 登记与行为准则引用。
+- 新增 `fixtures/` 典型案例（L1 Vue 应用、L3 开源库）与期望产出清单。
+
+### 验证
+
+- `node scripts/check-skills.mjs` 通过，覆盖 14 个 Markdown 与脚本文件。
+
 ## [2026-11-26] - e2ae0cb
 
 ### 新增
