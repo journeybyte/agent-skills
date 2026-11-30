@@ -1,6 +1,6 @@
 # 文档自检规则
 
-仓库唯一的自动化校验是 `scripts/check-skills.mjs`：扫描根目录下全部 `.md` 与 `.mjs`（跳过 `node_modules`、`.git`、`dist`、`build`、`coverage`），按下列 8 项规则检查，失败时以非零退出码结束并逐条打印文件与原因。
+仓库唯一的自动化校验是 `scripts/check-skills.mjs`：递归扫描根目录下全部 `.md` 与 `.mjs`（跳过 `node_modules`、`.git`、`dist`、`build`、`coverage`），按下列 8 项规则检查，失败时以非零退出码结束并逐条打印文件与原因。
 
 ## 校验项
 
@@ -8,7 +8,7 @@
 |---|---|---|
 | 1 | frontmatter 完整 | 每个 `skills/<name>/SKILL.md` 有 YAML frontmatter，含 `description`，`name` 与目录名一致 |
 | 2 | 引用存在 | `skills/` 内文档提到的 `references/*.md`，以及 `behavior` / `examples` / `feedback` / `products` / `profiles` / `quickref` 等文件名，必须在 `references/` 下存在 |
-| 3 | 代码围栏成对 | 单个 Markdown 中 ``` 出现的次数为偶数 |
+| 3 | 代码围栏成对 | 单个 Markdown 中连续三个反引号出现的次数为偶数 |
 | 4 | 表格列数一致 | 同一张表内以 `\|` 分隔的列数相同（转义 `\|` 不计；代码围栏内的示例表格不参与） |
 | 5 | 状态前缀齐全 | `references/feedback.md` 必须定义 `[未动]` `[修订]` `[新增]` `[已删除]` `[重写]` `[降级]` |
 | 6 | 交付摘要项数 | `references/examples.md` 中每个交付摘要块：含「模式与档位」时编号须为 1–6，否则只允许 2、6 |

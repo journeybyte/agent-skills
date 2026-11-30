@@ -2,7 +2,7 @@
 
 ## 定位
 
-`agent-skills` 是 AI Agent 技能集合：每个技能由一个目录描述，通过 skills.sh CLI 分发，供 Trae 等智能助手在对话中激活。仓库没有运行时代码、无构建产物，核心工作是维护技能文档与它们的引用一致性。
+`agent-skills` 是 AI Agent 技能集合：每个技能由一个目录描述，通过 skills.sh CLI 分发，供 Trae 等智能助手在对话中激活。仓库没有运行时代码与构建产物，核心工作是维护技能文档及其引用一致性。
 
 ## 技术栈
 
@@ -18,6 +18,8 @@
 
 | 路径 | 作用 |
 |---|---|
+| `AGENTS.md` | 主索引：行为准则、场景导航、常用命令与测试方式 |
+| `docs/` | 由 `project-docs` 生成的场景化子文档 |
 | `skills/project-docs/SKILL.md` | 项目文档技能：模式判定、文档档位、Prompt Template 全流程 |
 | `skills/project-docs/references/` | 行为准则原文与按需加载的细则文档（见下表） |
 | `skills/work-daily-report/SKILL.md` | 工作日报技能：按日期区间从 git 提交生成本人日报，单文件定义 |
@@ -29,6 +31,7 @@
 | `README.md` | 项目说明、安装方式、技能规范与本地开发流程 |
 | `CHANGELOG.md` | 技能变更记录，按 Keep a Changelog 结构 |
 | `LICENSE` | MIT 许可证 |
+| `.codebuddy/` | 本地工具目录 |
 
 `skills/project-docs/references/` 文件职责：
 
@@ -73,4 +76,3 @@
 
 - `fixtures/` 下的 `package.json` 等文件属于样例数据，不受仓库工具链管理
 - 仓库不使用分支保护、PR 模板或 CI 配置，当前校验依赖本地手动执行
-- `.codebuddy/` 为本地工具目录，不属于技能内容

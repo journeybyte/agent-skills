@@ -1,6 +1,6 @@
 # agent-skills
 
-AI Agent 技能集合仓库：技能以 Markdown 描述，文档一致性由 Node.js 脚本校验。
+AI Agent 技能集合仓库：技能以 Markdown 描述，文档一致性由 Node.js 自检脚本兜底。
 
 ## 行为准则
 
@@ -46,8 +46,8 @@ AI Agent 技能集合仓库：技能以 Markdown 描述，文档一致性由 Nod
 | 层面 | 事实 |
 |---|---|
 | 内容载体 | Markdown + YAML frontmatter（`skills/*/SKILL.md`） |
-| 运行时 | Node.js ESM（`scripts/check-skills.mjs`），无第三方依赖 |
-| 构建与依赖 | 根目录无 `package.json`，无构建、打包、安装步骤 |
+| 运行时 | Node.js ESM（`scripts/check-skills.mjs`），仅用 `node:*` 内置模块，无第三方依赖 |
+| 构建与依赖 | 根目录无 `package.json` 与 lockfile，无 dev / build / lint 脚本 |
 | 分发 | skills.sh CLI（`npx skills add journeybyte/agent-skills`） |
 | 许可 | MIT |
 
@@ -55,7 +55,7 @@ AI Agent 技能集合仓库：技能以 Markdown 描述，文档一致性由 Nod
 
 | 场景 | 文档 |
 |---|---|
-| 项目定位、目录结构、技术栈、维护流程 | [docs/PROJECT.md](docs/PROJECT.md) |
+| 项目定位、目录结构、技能清单、维护流程 | [docs/PROJECT.md](docs/PROJECT.md) |
 | 技能文档分层、引用规则与一致性约束 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 | 自检脚本校验项、失败定位与 fixtures 对照 | [docs/VALIDATION.md](docs/VALIDATION.md) |
 
@@ -68,19 +68,19 @@ AI Agent 技能集合仓库：技能以 Markdown 描述，文档一致性由 Nod
 | 安装单个技能 | `npx skills add journeybyte/agent-skills@project-docs` | `README.md` |
 | 检查并更新已安装技能 | `npx skills check` / `npx skills update` | `README.md` |
 
-仓库本身不提供 dev / build / lint 脚本，修改后以自检脚本作为唯一验证入口。
+自检脚本无参数、无第三方依赖；仓库没有构建或打包步骤。
 
 ## 测试方式
 
 - 无单元测试框架；`node scripts/check-skills.mjs` 是唯一自动化校验，覆盖 frontmatter、references 引用、代码围栏、表格列数、状态前缀、交付摘要项数、README 登记、行为准则引用
-- 典型案例的期望产出见 [fixtures/EXPECTED.md](fixtures/EXPECTED.md)，修改技能后按清单对照实际产出
-- 自检通过时会输出校验文件数，失败时逐条列出文件与原因
+- 典型案例的期望产出见 [fixtures/EXPECTED.md](fixtures/EXPECTED.md)，技能改动后按清单对照
+- 通过时输出 `自检通过：N 个文件`；失败时逐条列出 `<相对路径>: <原因>` 并以非零码退出
 
 ## 注意事项
 
 - 同一约束只在一处定义，其他位置引用，不在多处复制规则
 - 行为准则原文固定在 `skills/project-docs/references/behavior.md`，逐字嵌入各项目 AGENTS.md，不随本项目改动
-- 新增技能：目录名用 `kebab-case`，`SKILL.md` 的 frontmatter `name` 必须与目录名一致，并在 README 中登记
-- `references/` 下的文件改动后，README 的登记与自检脚本的校验项需保持同步，否则自检失败
-- `fixtures/` 是技能产出样例，不是可运行工程；改动 fixture 结构与 `EXPECTED.md` 期望清单需同时调整
-- 本仓库的 `AGENTS.md` 与 `docs/` 由 `project-docs` 技能生成，手工修改后应重新运行自检
+- 新增技能：目录名用 `kebab-case`，`SKILL.md` frontmatter `name` 与目录名一致，并在 README 登记
+- `references/` 文件改动后，README 登记与自检脚本校验项需同步，否则自检失败
+- `fixtures/` 是产出样例而非可运行工程；改动 fixture 结构与 `EXPECTED.md` 期望清单需同时调整
+- `.codebuddy/` 是本地工具目录，不属于技能内容；本仓库的 `AGENTS.md` 与 `docs/` 由 `project-docs` 技能生成，手工修改后重新自检
