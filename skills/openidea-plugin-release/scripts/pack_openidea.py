@@ -48,10 +48,35 @@ def manifest_paths(root: Path, manifest: dict) -> list[Path]:
             add(declaration.get("path"))
             add(declaration.get("editor-scheme"))
 
-    for key in ("icon-themes", "languages", "code-snippets", "debuggers"):
+    for key in ("languages", "code-snippets", "debuggers"):
         for declaration in contributes.get(key, []) or []:
             if isinstance(declaration, dict):
                 add(declaration.get("path"))
+
+    # Icon themes: the theme file plus every SVG it references.
+    for declaration in contributes.get("iconThemes", []) or []:
+        if not isinstance(declaration, dict):
+            continue
+        theme_rel = declaration.get("path")
+        add(theme_rel)
+        if not isinstance(theme_rel, str) or not theme_rel:
+            continue
+        theme_path = root / theme_rel
+        if not theme_path.is_file():
+            continue
+        theme = json.loads(theme_path.read_text(encoding="utf-8"))
+        for definition in (theme.get("iconDefinitions") or {}).values():
+            if isinstance(definition, str):
+                add(definition)
+            elif isinstance(definition, dict):
+                for value in definition.values():
+                    add(value)
+
+    # fileIcons: per-plugin icons for its own file types.
+    for declaration in contributes.get("fileIcons", []) or []:
+        if isinstance(declaration, dict):
+            add(declaration.get("icon"))
+            add(declaration.get("iconDark"))
 
     return paths
 

@@ -90,6 +90,7 @@ agent-skills/
 
 - 区分纯数据插件与 WASM 插件，给出不同工具链路线
 - 内置 VS Code 主题向 OpenIDEA 映射规则
+- 支持文件/文件夹图标主题（`contributes.iconThemes`）：字段白名单、映射上限、SVG 净化与 VS Code 图标主题移植（`references/icon-themes.md`）
 - 支持 `openidea-plugin` CLI 与无 CLI 环境下的 Python 兜底打包脚本
 - 覆盖 `engines.openidea`、组件 API、图标 SVG、签名、摘要与 Release 校验
 - 提供 `publishers/*.toml`、`plugins/*.toml` 与 PR 描述模板
