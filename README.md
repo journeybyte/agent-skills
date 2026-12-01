@@ -16,8 +16,27 @@ agent-skills/
 │   │       ├── products.md         # 扩展产物内容规则（按需加载）
 │   │       ├── profiles.md         # 仓库画像与文档档位（按需加载）
 │   │       └── quickref.md         # 触发说法与高频问题速查（按需加载）
-│   └── work-daily-report/           # 工作日报生成技能
-│       └── SKILL.md                # 技能定义文件
+│   ├── work-daily-report/           # 工作日报生成技能
+│   │   └── SKILL.md                # 技能定义文件
+│   └── openidea-plugin-release/     # OpenIDEA 插件发布技能
+│       ├── SKILL.md                # 技能定义文件
+│       ├── references/             # 官方文档对比与按需细则
+│       │   ├── official-docs.md
+│       │   ├── development.md
+│       │   ├── manifest-and-testing.md
+│       │   ├── versioning.md
+│       │   ├── packaging.md
+│       │   ├── marketplace.md
+│       │   └── troubleshooting.md
+│       ├── scripts/                # 文档抓取与发布辅助脚本
+│       │   ├── fetch_openidea_docs.py
+│       │   ├── keygen_openidea.py
+│       │   ├── pack_openidea.py
+│       │   └── github_release.py
+│       └── assets/                 # 登记条目与 PR 模板
+│           ├── publisher.toml.tmpl
+│           ├── plugin-entry.toml.tmpl
+│           └── PR_body.md.tmpl
 ├── scripts/                         # 仓库自检脚本
 │   └── check-skills.mjs            # 校验技能文档结构与引用一致性
 ├── fixtures/                        # 典型案例样例
@@ -61,6 +80,21 @@ agent-skills/
 - 只输出当日有本人提交的日期；无提交日不占行、不补写、不推测
 - 输出每日进度表与区间主线，过滤文件名、接口、参数等技术细节
 
+### openidea-plugin-release
+
+**OpenIDEA 插件开发与发布技能**
+
+覆盖数据插件（主题/图标主题/语言）和 WASM 插件（命令/补全/工具窗口）：本地校验、link 调试、签名打包、GitHub Release、社区登记仓库 PR 与排错。
+
+**功能特点：**
+
+- 区分纯数据插件与 WASM 插件，给出不同工具链路线
+- 内置 VS Code 主题向 OpenIDEA 映射规则
+- 支持 `openidea-plugin` CLI 与无 CLI 环境下的 Python 兜底打包脚本
+- 覆盖 `engines.openidea`、组件 API、图标 SVG、签名、摘要与 Release 校验
+- 提供 `publishers/*.toml`、`plugins/*.toml` 与 PR 描述模板
+- 记录真实发布过程中遇到的 CI 失败与修复方式
+
 ## 🚀 使用方法
 
 ### 安装技能
@@ -74,6 +108,7 @@ npx skills add journeybyte/agent-skills
 # 只安装指定技能
 npx skills add journeybyte/agent-skills@project-docs
 npx skills add journeybyte/agent-skills@work-daily-report
+npx skills add journeybyte/agent-skills@openidea-plugin-release
 ```
 
 可选参数：

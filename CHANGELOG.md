@@ -2,6 +2,16 @@
 
 本文件记录 `skills/` 下各技能的版本变更，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [2026-12-01]
+
+### 新增
+
+- 新增 `openidea-plugin-release` 技能：覆盖 OpenIDEA 数据插件与 WASM 插件的开发、调试、签名打包、GitHub Release 与社区市场上架。
+- 新增 7 份 references：`official-docs.md`、`development.md`、`manifest-and-testing.md`、`versioning.md`、`packaging.md`、`marketplace.md`、`troubleshooting.md`。
+- 新增 4 个辅助脚本：`fetch_openidea_docs.py`、`keygen_openidea.py`、`pack_openidea.py`、`github_release.py`。
+- 新增 publisher、plugin registry 条目与 PR 描述模板。
+- README、docs/PROJECT.md、docs/ARCHITECTURE.md 同步登记新技能与目录结构。
+
 ## [2026-11-30]
 
 ### 新增

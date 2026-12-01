@@ -23,6 +23,10 @@
 | `skills/project-docs/SKILL.md` | 项目文档技能：模式判定、文档档位、Prompt Template 全流程 |
 | `skills/project-docs/references/` | 行为准则原文与按需加载的细则文档（见下表） |
 | `skills/work-daily-report/SKILL.md` | 工作日报技能：按日期区间从 git 提交生成本人日报，单文件定义 |
+| `skills/openidea-plugin-release/SKILL.md` | OpenIDEA 插件发布技能：开发、调试、签名打包、Release 与市场上架 |
+| `skills/openidea-plugin-release/references/` | 官方文档对比与细则：主题、Manifest、版本兼容、打包、市场、排错 |
+| `skills/openidea-plugin-release/scripts/` | 文档抓取、密钥生成、签名打包、Release 辅助脚本 |
+| `skills/openidea-plugin-release/assets/` | publisher、plugin registry 条目与 PR 描述模板 |
 | `scripts/check-skills.mjs` | 仓库自检脚本：校验 frontmatter、引用、表格、反馈格式等 |
 | `fixtures/EXPECTED.md` | 典型案例的期望产出清单 |
 | `fixtures/l1-monorepo/` | L1 + monorepo 示例仓库（pnpm workspace 两包，各含包内组件文档） |
@@ -54,6 +58,7 @@
 |---|---|
 | `project-docs` | 初始化 / 更新项目文档体系：生成 `AGENTS.md` 与 `docs/` 子文档，按需产出 README、API 参考等 |
 | `work-daily-report` | 从 git 提交历史生成本人每日进度总结，只统计本人提交、只讲进度 |
+| `openidea-plugin-release` | OpenIDEA 插件开发、调试、签名打包、GitHub Release 与社区市场上架 |
 
 ## 维护流程
 

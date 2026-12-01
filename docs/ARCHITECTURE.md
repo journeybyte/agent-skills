@@ -13,7 +13,7 @@
 | 详规层 | `SKILL.md` 的 Prompt Template | 完整流程（Step 0–6）、判定规则、文档骨架 | 激活时 |
 | 引用层 | `references/*.md` | 行为准则原文、示例、反馈格式、产物规则、档位、速查 | 按需读取 |
 
-`work-daily-report` 规则量小，未拆分引用层，全部内容收敛在单个 `SKILL.md` 内。
+`work-daily-report` 规则量小，未拆分引用层，全部内容收敛在单个 `SKILL.md` 内。`openidea-plugin-release` 将官方文档对比与细则下沉到 `references/`，并附 `scripts/` 与 `assets/`。
 
 ## 引用规则
 

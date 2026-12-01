@@ -1,0 +1,34 @@
+## What changed
+
+- Register new publisher `<publisher>` (GitHub owner: `<github-owner>`).
+- Add `<publisher>.<name>` `<version>`: <one-line description>.
+
+The plugin id uses `<publisher>.*` so the package is signed by the account that owns the id prefix.
+
+## Plugin
+
+- Repository: <source repository URL>
+- Source licence: <licence> (see `LICENSE`; upstream copyright is preserved where applicable).
+- Capabilities: <none or list>. Describe why each high-risk capability is needed.
+- Categories: `<categories>`.
+- Themes: <theme names and coverage>.
+- Icons: <icon format and size>.
+
+## Package
+
+- Version: `<version>`
+- Package: `<publisher>.<name>-<version>.oiplugin`
+- Download: <release asset URL>
+- SHA-256: `<sha256>`
+- Publisher key: `<base64 public key>`
+- The package is signed with the publisher Ed25519 key.
+
+## Verification
+
+- The package was built from the tagged source at `v<version>` with the documented OpenIDEA package format.
+- Ed25519 signature was verified against the publisher public key above.
+- SHA-256 matches the uploaded release asset.
+- Release asset URL returned HTTP 200.
+- `plugin.toml` parses and declares compatible `engines.openidea`.
+- Theme JSON files parse and contain the expected tokens.
+- High-risk capabilities are either absent or justified above.
